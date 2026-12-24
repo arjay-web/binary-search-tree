@@ -6,16 +6,21 @@ export class Tree {
   }
 
   buildTree(arr) {
-    if (arr.lenght === 0) return null;
+    const sorted = [...new Set([...arr].sort((a, b) => a - b))];
+    return this.buildBalancedTree(sorted);
+  }
+
+  buildBalancedTree(arr) {
+    if (arr.length === 0) return null;
     const mid = Math.floor((arr.length - 1) / 2);
 
     const root = new Node(arr[mid]);
 
-    const left = arr.slice(0, mid - 1);
+    const left = arr.slice(0, mid);
     const right = arr.slice(mid + 1);
 
-    root.left = this.buildTree(left);
-    root.right = this.buildTree(right);
+    root.left = this.buildBalancedTree(left);
+    root.right = this.buildBalancedTree(right);
 
     return root;
   }
