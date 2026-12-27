@@ -38,4 +38,33 @@ export class Tree {
     }
     return false;
   }
+
+  insert(value) {
+    const newNode = new Node(value);
+
+    if (this.root === null) {
+      this.root = newNode;
+      return;
+    }
+    let current = this.root;
+    let previous = null;
+
+    while (current !== null) {
+      if (value === current.data) return;
+
+      if (value < current.data) {
+        previous = current;
+        current = current.left;
+      } else {
+        previous = current;
+        current = current.right;
+      }
+    }
+
+    if (value < previous.data) {
+      previous.left = newNode;
+    } else {
+      previous.right = newNode;
+    }
+  }
 }
