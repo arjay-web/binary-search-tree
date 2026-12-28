@@ -12,7 +12,11 @@ module.exports = {
   devServer: {
     static: "./dist",
     port: 8080,
-    open: true,
+    open: {
+      app: {
+        name: "chrome",
+      },
+    },
   },
   plugins: [
     new HtmlWebpackPlugin({

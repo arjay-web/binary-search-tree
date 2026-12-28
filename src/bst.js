@@ -67,4 +67,29 @@ export class Tree {
       previous.right = newNode;
     }
   }
+
+  deleteItem(value) {
+    let current = this.root;
+    let previous = null;
+
+    while (current !== null && current.data !== value) {
+      previous = current;
+      if (value < current.data) {
+        current = current.left;
+      } else {
+        current = current.right;
+      }
+    }
+    if (current === null) return;
+
+    if (current.left === null && current.right === null) {
+      if (previous === null) {
+        this.root = null;
+      } else if (current === previous.left) {
+        previous.left = null;
+      } else {
+        previous.right = null;
+      }
+    }
+  }
 }
