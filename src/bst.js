@@ -82,6 +82,9 @@ export class Tree {
     }
     if (current === null) return;
 
+    let replacement = null;
+
+    // Case 1: Node has no children
     if (current.left === null && current.right === null) {
       if (previous === null) {
         this.root = null;
@@ -89,6 +92,16 @@ export class Tree {
         previous.left = null;
       } else {
         previous.right = null;
+      } // Case 2: Node has one child
+    } else if (current.left !== null || current.right === null) {
+      replacement = current.left !== null ? current.left : current.right;
+
+      if (previous === null) {
+        this.root = replacement;
+      } else if (current === previous.left) {
+        previous.left = replacement;
+      } else {
+        previous.right = replacement;
       }
     }
   }
