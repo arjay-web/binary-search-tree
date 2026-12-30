@@ -93,7 +93,7 @@ export class Tree {
       } else {
         previous.right = null;
       } // Case 2: Node has one child
-    } else if (current.left !== null || current.right === null) {
+    } else if (current.left === null || current.right === null) {
       replacement = current.left !== null ? current.left : current.right;
 
       if (previous === null) {
@@ -102,6 +102,23 @@ export class Tree {
         previous.left = replacement;
       } else {
         previous.right = replacement;
+      }
+    } else {
+      // Case 3: Node has two children
+      let successorParent = current;
+      let successor = current.right;
+
+      while (successor.left !== null) {
+        successorParent = successor;
+        successor = successor.left;
+      }
+
+      current.data = successor.data; // copy the successor's value into the node
+
+      if (successorParent === current) {
+        successorParent.right = successor.right; // successor was the direct right child
+      } else {
+        successorParent.left = successor.right; // successor was deeper on the left
       }
     }
   }
