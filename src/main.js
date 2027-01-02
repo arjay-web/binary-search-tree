@@ -4,4 +4,4 @@ const test = new Tree(arr);
 
 test.insert(6);
 test.insert(7);
-console.log(test);
+console.log(test.levelOrderForEach(console.log));

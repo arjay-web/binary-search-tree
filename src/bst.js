@@ -122,4 +122,27 @@ export class Tree {
       }
     }
   }
+
+  levelOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required");
+    }
+
+    const visit = (queue) => {
+      if (queue.length === 0) return; // base case: nothing left to visit
+
+      const node = queue.shift();
+      callback(node.data);
+
+      if (node.left !== null) queue.push(node.left);
+      if (node.right !== null) queue.push(node.right);
+
+      visit(queue); // same problem, one node smaller
+    };
+
+    if (this.root !== null) visit([this.root]);
+  }
 }
+
+//succesorPArent = 6
+//succesor = 5
